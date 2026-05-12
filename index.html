@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КиберЗащита | Методы защиты</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <h1><i class="fas fa-shield-alt"></i> КиберЩит</h1>
+                <p>Актуальные методы защиты от киберпреступлений</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Мобильное меню-бургер -->
+    <button class="burger" id="burgerBtn" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+
+    <nav id="mainNav">
+        <div class="container">
+            <ul>
+                <li><a href="#basics" class="nav-link"><i class="fas fa-lock"></i> Основы</a></li>
+                <li><a href="#passwords" class="nav-link"><i class="fas fa-key"></i> Пароли</a></li>
+                <li><a href="#phishing" class="nav-link"><i class="fas fa-fish"></i> Фишинг</a></li>
+                <li><a href="#network" class="nav-link"><i class="fas fa-wifi"></i> Сеть</a></li>
+                <li><a href="#antivirus" class="nav-link"><i class="fas fa-virus"></i> Антивирусы</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <main>
+        <div class="container">
+
+            <!-- Секция: Основы -->
+            <section id="basics" class="card-grid">
+                <h2><i class="fas fa-lock"></i> Базовые принципы</h2>
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-user-secret fa-2x"></i></div>
+                        <h3>Конфиденциальность</h3>
+                        <p>Шифруйте данные и используйте двухфакторную аутентификацию (2FA).</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-database fa-2x"></i></div>
+                        <h3>Резервное копирование</h3>
+                        <p>Регулярно создавайте бэкапы важных данных в офлайн-хранилище.</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-sync-alt fa-2x"></i></div>
+                        <h3>Обновления</h3>
+                        <p>Всегда устанавливайте последние обновления ОС и приложений.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция: Пароли -->
+            <section id="passwords" class="info-block">
+                <h2><i class="fas fa-key"></i> Надёжные пароли</h2>
+                <div class="content">
+                    <div class="content-item">
+                        <span class="badge"><i class="fas fa-check"></i></span>
+                        <p><strong>Менеджеры паролей:</strong> Используйте (например, Bitwarden, 1Password) для генерации и хранения сложных уникальных паролей.</p>
+                    </div>
+                    <div class="content-item">
+                        <span class="badge"><i class="fas fa-check"></i></span>
+                        <p><strong>Длина — сила:</strong> Минимум 12 символов, включая буквы разного регистра, цифры и спецсимволы.</p>
+                    </div>
+                    <div class="content-item">
+                        <span class="badge badge-warn"><i class="fas fa-times"></i></span>
+                        <p><strong>Не используйте:</strong> Личные данные (даты рождения, имена) и один пароль для нескольких сервисов.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция: Фишинг -->
+            <section id="phishing" class="info-block alt-bg">
+                <h2><i class="fas fa-fish"></i> Защита от фишинга</h2>
+                <div class="content">
+                    <div class="content-item">
+                        <span class="badge"><i class="fas fa-check"></i></span>
+                        <p>Всегда проверяйте URL-адрес перед вводом данных.</p>
+                    </div>
+                    <div class="content-item">
+                        <span class="badge"><i class="fas fa-check"></i></span>
+                        <p>Не переходите по подозрительным ссылкам из писем и SMS.</p>
+                    </div>
+                    <div class="content-item">
+                        <span class="badge"><i class="fas fa-check"></i></span>
+                        <p>Обращайте внимание на грамматические ошибки и срочность в сообщениях.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция: Сетевые угрозы -->
+            <section id="network" class="info-block">
+                <h2><i class="fas fa-wifi"></i> Безопасность в сети</h2>
+                <div class="content">
+                    <div class="content-item">
+                        <span class="badge"><i class="fas fa-check"></i></span>
+                        <p>Используйте VPN, особенно в публичных Wi-Fi сетях.</p>
+                    </div>
+                    <div class="content-item">
+                        <span class="badge"><i class="fas fa-check"></i></span>
+                        <p>Отключайте ненужные службы (Bluetooth, Wi-Fi), когда не используете их.</p>
+                    </div>
+                    <div class="content-item">
+                        <span class="badge"><i class="fas fa-check"></i></span>
+                        <p>Настройте брандмауэр (фаервол) на роутере и устройстве.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция: Антивирусы -->
+            <section id="antivirus" class="info-block alt-bg">
+                <h2><i class="fas fa-virus"></i> Защита от вредоносного ПО</h2>
+                <div class="content">
+                    <div class="content-item">
+                        <span class="badge"><i class="fas fa-shield-alt"></i></span>
+                        <p>Установите надежный антивирус (Kaspersky, Bitdefender, Malwarebytes) и регулярно сканируйте систему.</p>
+                    </div>
+                    <div class="content-item">
+                        <span class="badge"><i class="fas fa-shield-alt"></i></span>
+                        <p>Не скачивайте программы с непроверенных сайтов и торрентов.</p>
+                    </div>
+                    <div class="content-item">
+                        <span class="badge"><i class="fas fa-shield-alt"></i></span>
+                        <p>Будьте осторожны с макросами в документах Office.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 КиберЩит. Материалы носят ознакомительный характер.</p>
+            <p>Помните: ваша безопасность — в ваших руках! <i class="fas fa-heart" style="color: #ff6b6b;"></i></p>
+        </div>
+    </footer>
+
+    <script>
+        // Бургер-меню для мобильных
+        const burger = document.getElementById('burgerBtn');
+        const nav = document.getElementById('mainNav');
+        const overlay = document.getElementById('navOverlay');
+
+        function toggleMenu(open) {
+            nav.classList.toggle('open', open);
+            overlay.classList.toggle('active', open);
+            burger.classList.toggle('active', open);
+            burger.setAttribute('aria-expanded', open);
+        }
+
+        burger.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
+        overlay.addEventListener('click', () => toggleMenu(false));
+
+        // Закрываем меню при клике на пункт
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => toggleMenu(false));
+        });
+
+        // Подсветка активного пункта меню при скролле
+        const sections = document.querySelectorAll('main section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+                    if (active) active.classList.add('active');
+                }
+            });
+        }, { rootMargin: '-40% 0px -55% 0px' });
+
+        sections.forEach(s => observer.observe(s));
+    </script>
+</body>
+</html>

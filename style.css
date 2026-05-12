@@ -1,0 +1,435 @@
+/* style.css — Адаптивный стиль для КиберЩит */
+
+/* ─── Переменные ─────────────────────────────────── */
+:root {
+    --primary:    #0b3d5f;
+    --secondary:  #17a2b8;
+    --accent:     #ffc107;
+    --success:    #28a745;
+    --danger:     #dc3545;
+    --dark-bg:    #1e2a3a;
+    --light-bg:   #f4f9ff;
+    --text-dark:  #212529;
+    --text-light: #f8f9fa;
+    --shadow:     0 4px 12px rgba(0,0,0,0.1);
+    --radius:     16px;
+    --nav-h:      56px;        /* высота навигации */
+}
+
+/* ─── Сброс ──────────────────────────────────────── */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* компенсируем высоту sticky-навбара при переходе по якорям */
+    scroll-padding-top: calc(var(--nav-h) + 16px);
+}
+
+body {
+    background-color: #f0f4f8;
+    color: var(--text-dark);
+    line-height: 1.65;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+}
+
+/* ─── Контейнер ──────────────────────────────────── */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 32px);   /* жидкие отступы */
+}
+
+/* ─── Шапка ──────────────────────────────────────── */
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, #1b5a7a 100%);
+    color: white;
+    padding: clamp(1.5rem, 5vw, 3rem) 0;
+    text-align: center;
+    border-bottom: 5px solid var(--accent);
+}
+
+.header-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+header h1 {
+    font-size: clamp(1.7rem, 5vw, 2.7rem);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+header h1 i {
+    margin-right: 12px;
+    color: var(--accent);
+}
+
+header p {
+    font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+    opacity: 0.9;
+    max-width: 500px;
+}
+
+/* ─── Навигация ──────────────────────────────────── */
+nav {
+    background-color: var(--dark-bg);
+    height: var(--nav-h);
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+}
+
+nav .container {
+    height: 100%;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: clamp(0.8rem, 3vw, 2.5rem);
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+    padding: 0.4rem 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.25s, border-color 0.25s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-link i { font-size: 0.85em; opacity: 0.75; }
+
+.nav-link:hover,
+.nav-link.active {
+    border-bottom-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Бургер-кнопка (скрыта на десктопе) */
+.burger {
+    display: none;
+    position: fixed;
+    top: calc(var(--nav-h) / 2 + clamp(1.5rem, 5vw, 3rem) + 5px);  /* внутри nav */
+    right: clamp(12px, 4vw, 24px);
+    z-index: 300;
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+}
+
+.burger span {
+    display: block;
+    width: 26px;
+    height: 2px;
+    background: var(--text-light);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s, background 0.3s;
+}
+
+.burger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.burger.active span:nth-child(2) { opacity: 0; }
+.burger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* Оверлей для мобильного меню */
+.nav-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 190;
+}
+
+.nav-overlay.active { display: block; }
+
+/* ─── Основной контент ───────────────────────────── */
+main {
+    padding: clamp(24px, 5vw, 48px) 0;
+}
+
+/* ─── Заголовки секций ───────────────────────────── */
+section {
+    scroll-margin-top: calc(var(--nav-h) + 16px);
+}
+
+section h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    margin-bottom: clamp(18px, 3vw, 30px);
+    color: var(--primary);
+    border-left: 6px solid var(--accent);
+    padding-left: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+section h2 i { color: var(--secondary); }
+
+/* ─── Карточная сетка (Основы) ───────────────────── */
+.card-grid { margin-bottom: clamp(30px, 5vw, 50px); }
+
+.grid {
+    display: grid;
+    /* ≥3 колонки на десктопе, 2 на планшете, 1 на телефоне */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: clamp(14px, 3vw, 25px);
+}
+
+.card {
+    background: white;
+    padding: clamp(20px, 4vw, 30px) clamp(14px, 3vw, 20px);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.22s, box-shadow 0.22s;
+    border: 1px solid #e9ecef;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.13);
+}
+
+.card-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(23, 162, 184, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.card-icon i { color: var(--secondary); }
+
+.card h3 {
+    color: var(--primary);
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+}
+
+.card p {
+    color: #495057;
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+}
+
+/* ─── Информационные блоки ───────────────────────── */
+.info-block {
+    background: white;
+    border-radius: var(--radius);
+    padding: clamp(20px, 4vw, 32px);
+    margin-bottom: clamp(20px, 3vw, 30px);
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--secondary);
+}
+
+.alt-bg {
+    background: var(--light-bg);
+    border-left-color: var(--accent);
+}
+
+/* Пункты контента */
+.content { display: flex; flex-direction: column; gap: 14px; }
+
+.content-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.badge {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--success);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    margin-top: 2px;
+}
+
+.badge-warn {
+    background: var(--danger);
+}
+
+.content-item p {
+    font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+    line-height: 1.6;
+}
+
+/* ─── Подвал ──────────────────────────────────────── */
+footer {
+    background: var(--dark-bg);
+    color: #ced4da;
+    text-align: center;
+    padding: clamp(18px, 3vw, 28px) 0;
+    margin-top: clamp(24px, 4vw, 40px);
+    border-top: 4px solid var(--accent);
+}
+
+footer p {
+    margin: 6px 0;
+    font-size: clamp(0.85rem, 1.5vw, 1rem);
+}
+
+footer i.fa-heart { animation: pulse 1.5s infinite; }
+
+@keyframes pulse {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.25); }
+    100% { transform: scale(1); }
+}
+
+/* ════════════════════════════════════════════════════
+   ПЛАНШЕТ  (≤ 1024px)
+════════════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+    .grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    }
+}
+
+/* ════════════════════════════════════════════════════
+   МОБИЛЬНЫЙ  (≤ 768px)
+   Бургер-меню, единая колонка, крупные тапы
+════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+
+    /* Бургер становится видимым */
+    .burger {
+        display: flex;
+        /* прикрепляем к nav */
+        position: fixed;
+        top: 10px;
+        right: 12px;
+    }
+
+    /* Навигация скрыта — выезжает сверху */
+    nav {
+        height: auto;
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.35s ease;
+    }
+
+    nav.open {
+        max-height: 400px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: 0;
+        padding: 8px 0 12px;
+    }
+
+    nav ul li {
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .nav-link {
+        padding: 14px 20px;
+        font-size: 1rem;
+        border-bottom: none;
+        border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+        border-left-color: var(--accent);
+        border-bottom-color: transparent;
+        background: rgba(255,255,255,0.04);
+    }
+
+    /* Карточки — одна колонка */
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Карточки — горизонтальный layout на широком телефоне */
+    .card {
+        flex-direction: row;
+        text-align: left;
+        padding: 18px 16px;
+        gap: 16px;
+    }
+
+    .card-icon {
+        width: 52px;
+        height: 52px;
+        flex-shrink: 0;
+    }
+
+    .card-icon i { font-size: 1.4rem !important; }
+
+    /* Секции без боковой границы на очень узком экране */
+    .info-block {
+        border-left-width: 4px;
+        padding: 18px 14px 18px 18px;
+    }
+
+    section h2 {
+        border-left-width: 5px;
+        padding-left: 12px;
+    }
+
+    /* Минимальный размер тапа для бейджей */
+    .badge { width: 28px; height: 28px; }
+}
+
+/* ════════════════════════════════════════════════════
+   МАЛЕНЬКИЙ ТЕЛЕФОН  (≤ 480px)
+════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+
+    /* Карточки снова вертикальные на маленьком экране */
+    .card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    header h1 i { display: none; }   /* убираем иконку чтобы заголовок влезал */
+}
+
+/* ─── Тонкие экраны (landscape телефон) ─────────── */
+@media (max-height: 500px) and (orientation: landscape) {
+    header { padding: 1rem 0; }
+    nav { position: relative; }    /* не sticky в landscape — занимает слишком много места */
+}
